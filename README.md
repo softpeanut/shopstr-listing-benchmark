@@ -11,3 +11,7 @@ be published accidentally. Run `node --test validator.test.mjs` for the pure val
 The paid document contains aggregate tables and a listing preflight. It does not contain raw events,
 seller identities, listing text, messages, orders, or buyer data, and it does not claim demand or
 sales.
+
+The same page links to the completed paid NIP-99 Catalog Builder: a separate browser-local CSV
+batch formatter that emits unsigned event JSONL and never accepts a signing key. Its product listing
+and the free single-event preflight use the same privacy boundary.
