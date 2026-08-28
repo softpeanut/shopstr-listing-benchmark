@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A privacy-bounded aggregate benchmark of Shopstr's latest 1,000 public listings.">
-  <title>Shopstr latest-1,000 listing benchmark</title>
+  <meta name="description" content="Check NIP-99 listing JSON locally, then compare it with a privacy-bounded Shopstr listing benchmark.">
+  <title>NIP-99 listing preflight and Shopstr benchmark</title>
   <style>
     :root { color-scheme: dark; --ink:#f7f4ea; --muted:#b9b5aa; --line:#34322e; --accent:#ffb000; }
     * { box-sizing:border-box; }
@@ -19,6 +19,18 @@
     .metric strong { display:block; font-size:25px; color:var(--accent); }
     ul { padding-left:21px; }
     .offer { border:1px solid var(--accent); padding:22px; margin-top:32px; }
+    .tool { border:1px solid var(--line); padding:22px; margin:34px 0; }
+    textarea { width:100%; min-height:220px; resize:vertical; background:#090806; color:var(--ink); border:1px solid var(--line); padding:14px; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 18px; }
+    button { border:1px solid var(--accent); background:var(--accent); color:#12110f; padding:10px 14px; font:700 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace; cursor:pointer; }
+    button.secondary { background:transparent; color:var(--accent); }
+    .results { list-style:none; padding:0; margin:14px 0 0; }
+    .result { border-top:1px solid var(--line); padding:12px 0; }
+    .result strong,.result span { display:block; }
+    .result-error strong { color:#ff7b72; }
+    .result-warning strong { color:#f2cc60; }
+    .result-note strong { color:#8b949e; }
+    .result-ok strong { color:#56d364; }
     code { color:var(--accent); }
     a { color:var(--accent); }
     @media (max-width:560px) { .grid { grid-template-columns:1fr; } }
@@ -34,6 +46,20 @@
     <div class="metric"><strong>124</strong>unique sellers</div>
     <div class="metric"><strong>37.7%</strong>largest seller share</div>
   </div>
+  <section class="tool" aria-labelledby="tool-title">
+    <div class="eyebrow">Free local tool</div>
+    <h2 id="tool-title">Check listing JSON before publishing</h2>
+    <p>Paste one NIP-99 event. The browser checks common interoperability, e-commerce, and accidental-contact-data issues. Nothing is uploaded, saved, fetched, signed, or published.</p>
+    <label for="listing-json">Listing event JSON</label>
+    <textarea id="listing-json" spellcheck="false" placeholder='{"kind":30402,"content":"...","tags":[["d","..."]]}'></textarea>
+    <div class="actions">
+      <button id="check-listing" type="button">Run local preflight</button>
+      <button id="load-sample" class="secondary" type="button">Load safe sample</button>
+    </div>
+    <p id="check-summary" class="muted" aria-live="polite">No listing has been checked.</p>
+    <ul id="check-results" class="results"></ul>
+    <p class="muted">This is a bounded syntax and metadata check, not a signature check, relay test, platform guarantee, legal review, or sales forecast.</p>
+  </section>
   <h2>Inside the report</h2>
   <ul>
     <li>recency and seller-concentration aggregates;</li>
@@ -51,5 +77,6 @@
   </section>
   <p class="muted">Method references: <a href="https://github.com/nostr-protocol/nips/blob/master/99.md">NIP-99</a> and <a href="https://github.com/shopstr-eng/shopstr">Shopstr source</a>.</p>
 </main>
+<script type="module" src="./app.mjs"></script>
 </body>
 </html>
