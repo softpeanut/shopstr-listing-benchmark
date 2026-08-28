@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A privacy-bounded aggregate benchmark of Shopstr's latest 1,000 public listings.">
+  <title>Shopstr latest-1,000 listing benchmark</title>
+  <style>
+    :root { color-scheme: dark; --ink:#f7f4ea; --muted:#b9b5aa; --line:#34322e; --accent:#ffb000; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#12110f; color:var(--ink); font:16px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; }
+    main { width:min(760px,calc(100% - 32px)); margin:64px auto; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.12em; font-size:13px; }
+    h1 { font-size:clamp(32px,7vw,62px); line-height:1.02; margin:12px 0 22px; }
+    h2 { margin-top:42px; }
+    .lede,.muted { color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:28px 0; }
+    .metric { border:1px solid var(--line); padding:18px; }
+    .metric strong { display:block; font-size:25px; color:var(--accent); }
+    ul { padding-left:21px; }
+    .offer { border:1px solid var(--accent); padding:22px; margin-top:32px; }
+    code { color:var(--accent); }
+    a { color:var(--accent); }
+    @media (max-width:560px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Fixed public-data snapshot · 2026-08-28</div>
+  <h1>Know the listing field before you publish.</h1>
+  <p class="lede">A compact, privacy-bounded benchmark of Shopstr's latest 1,000 public NIP-99 listings. It measures listing supply and metadata quality—not orders, demand, or sales.</p>
+  <div class="grid" aria-label="Sample findings">
+    <div class="metric"><strong>1,000</strong>public listings</div>
+    <div class="metric"><strong>124</strong>unique sellers</div>
+    <div class="metric"><strong>37.7%</strong>largest seller share</div>
+  </div>
+  <h2>Inside the report</h2>
+  <ul>
+    <li>recency and seller-concentration aggregates;</li>
+    <li>currency and category frequency tables;</li>
+    <li>missing-field rates for eight NIP-99 / Shopstr fields;</li>
+    <li>a ten-minute listing preflight;</li>
+    <li>explicit limits against treating listings as sales evidence.</li>
+  </ul>
+  <p class="muted">No raw events, seller identifiers, titles, descriptions, images, locations, messages, orders, or buyer data are included.</p>
+  <section class="offer">
+    <strong>One-time Markdown snapshot · 100 sats</strong>
+    <p>Delivered by encrypted Nostr message to the ordering key within one business day after verified payment. No name, email, address, GitHub account, source file, payment proof, or other personal information is requested.</p>
+    <p>This is an informational fixed snapshot, not financial, legal, marketplace, or sales advice. No updates, outcomes, or marketplace-wide completeness are promised. Because the file is delivered digitally, refunds are available before delivery only.</p>
+    <p><a href="https://shopstr.market">Buy on Shopstr after the listing is published</a></p>
+  </section>
+  <p class="muted">Method references: <a href="https://github.com/nostr-protocol/nips/blob/master/99.md">NIP-99</a> and <a href="https://github.com/shopstr-eng/shopstr">Shopstr source</a>.</p>
+</main>
+</body>
+</html>

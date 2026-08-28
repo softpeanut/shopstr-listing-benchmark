@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Shopstr latest-1,000 listing benchmark</title>
+  <desc id="desc">Aggregate listing metadata benchmark, fixed snapshot dated 2026-08-28.</desc>
+  <rect width="1200" height="630" fill="#12110f"/>
+  <path d="M72 72h1056v486H72z" fill="none" stroke="#34322e" stroke-width="2"/>
+  <text x="110" y="145" fill="#ffb000" font-family="ui-monospace,monospace" font-size="24" letter-spacing="4">FIXED PUBLIC-DATA SNAPSHOT</text>
+  <text x="110" y="250" fill="#f7f4ea" font-family="ui-monospace,monospace" font-size="64" font-weight="700">Shopstr latest-1,000</text>
+  <text x="110" y="330" fill="#f7f4ea" font-family="ui-monospace,monospace" font-size="64" font-weight="700">listing benchmark</text>
+  <text x="110" y="435" fill="#b9b5aa" font-family="ui-monospace,monospace" font-size="30">metadata gaps · categories · preflight</text>
+  <text x="110" y="500" fill="#ffb000" font-family="ui-monospace,monospace" font-size="26">100 sats · aggregate only · no buyer data</text>
+</svg>
